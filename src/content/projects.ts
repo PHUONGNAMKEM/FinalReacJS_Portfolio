@@ -79,6 +79,14 @@ export const PROJECTS: IProject[] = [
             { label: "Backend", url: "https://github.com/PHUONGNAMKEM/BackEndNodeJS" },
         ],
         demoLink: "https://goal.frontend.ifanit.io.vn/",
+        demoAccount: {
+            username: "demo",
+            password: "goaltrack-demo",
+            note: {
+                vi: "Đây là tài khoản dùng chung với dữ liệu mẫu. Bạn cứ thêm, sửa, kéo thả thoải mái. Khi không còn ai dùng khoảng 30 phút, dữ liệu sẽ tự trở về như cũ.",
+                en: "This is a shared account with sample data. Feel free to add, edit and drag things around. The data goes back to how it was after about 30 minutes without visitors.",
+            },
+        },
     },
     {
         slug: "hrm-admin",
@@ -146,6 +154,14 @@ export const PROJECTS: IProject[] = [
             { label: "Backend", url: "https://github.com/PHUONGNAMKEM/BackEndAdmin" },
         ],
         demoLink: "https://hrm.frontend.ifanit.io.vn/",
+        demoAccount: {
+            username: "demo_hr",
+            password: "HrmDemo@2026",
+            note: {
+                vi: "Công ty và nhân viên trong này đều là dữ liệu mẫu, không phải người thật. Tài khoản chỉ để xem, không thêm, sửa hay xoá được.",
+                en: "The company and its employees are sample data, not real people. This account can only look around: it cannot add, edit or delete anything.",
+            },
+        },
     },
     {
         slug: "bookstore",
