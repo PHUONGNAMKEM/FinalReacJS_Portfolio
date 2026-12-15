@@ -1,68 +1,34 @@
 import { Col, Row } from 'react-bootstrap';
 import Tilt from "react-parallax-tilt";
-import avatarImg from "assets/avatar.svg";
-import avatarImg2 from "assets/avt.png";
+import oldPhoto from "assets/avt.png";
+import Photo from "components/share/photo";
+import { ABOUT_PHOTOS } from "@/content/site";
 import './introduction.scss';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
+
+const highlight = { hl: <b className='text-pink-100' /> };
+const photos = [...ABOUT_PHOTOS, oldPhoto];
 
 const Introduction = () => {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
 
     return (
         <section className='my-5 introduction-section my-md-7' style={{ position: "relative" }}>
-            <Row>
-                <Col xs={12} md={9}>
-                    <h2 className='text-center text-md-start'>
-                        {i18n.resolvedLanguage === "en" ? <>
-                            LET ME <span className='text-pink-100'> INTRODUCE </span> MYSELF
-                        </>
-                            :
-                            <>
-                                <span className='text-pink-100'>GIỚI THIỆU</span> BẢN THÂN
-                            </>
-                        }
+            <Row className="align-items-center gy-4">
+                <Col xs={12} md={8}>
+                    <h2 className='mb-4 text-center text-md-start'>
+                        <Trans i18nKey="introSection.title" components={{ hl: <span className='text-pink-100' /> }} />
                     </h2>
-                    <br />
-                    <p>
-                        {t("introSection.heading1")}
-                        <br />
-                        <br />{t("introSection.heading2")}
-                        <i>
-                            <b className='text-pink-100'> Javascript {t("introSection.and")} C#. </b>
-                        </i>
-                        <br />
-                        <br />
-                        {t("introSection.heading3")} &nbsp;
-                        <i>
-                            <b className='text-pink-100'>
-                                {t("introSection.heading4")}
-                            </b>
-                        </i>
-                        <br />
-                        <br />
-                        {t("introSection.heading5")}
-                        <i><b className='text-pink-100'>&nbsp;Node.js, ReactJS with Zustand</b> </i>
-                        {t("introSection.and")}
-                        <i>
-                            <b className='text-pink-100'>
-                                {" "}
-                                ASP.NET
-                            </b>
-                        </i>
-
-                    </p>
+                    <p><Trans i18nKey="about.intro" components={highlight} /></p>
+                    <p><Trans i18nKey="about.work" components={highlight} /></p>
                 </Col>
-                <Col md={3} className='d-md-block d-none'>
-                    <Tilt style={{ transition: "400ms cubic-bezier(0.03, 0.98, 0.52, 0.99)", transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)" }}>
-                        <img src={avatarImg2} className="img-fluid" alt="avatar" style={{
-                            position: "absolute",
-                            top: "-160px",
-                            left: "-74px",
-                        }} />
+                <Col xs={12} md={4}>
+                    <Tilt className="about-photo" tiltMaxAngleX={10} tiltMaxAngleY={10} transitionSpeed={800}>
+                        <Photo sources={photos} alt={t("introSection.photoAlt")} />
                     </Tilt>
                 </Col>
             </Row>
-            <div className="about-container d-none d-md-flex">
+            <div className="about-container d-none d-xl-flex" aria-hidden="true">
                 <span className="about-label">{t("introSection.about")}</span>
                 <span className="vertical-line"></span>
             </div>

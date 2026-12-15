@@ -9,37 +9,20 @@ import { useTranslation } from "react-i18next";
 import Divider from "components/sections/divider";
 import Experience from "components/sections/experience";
 import Skill from "components/sections/skill";
+import Project from "components/sections/project";
+import Hobby from "components/sections/hobby";
+import Contact from "components/sections/contact";
+import { SITE } from "@/content/site";
+import { openInNewTab } from "helpers/open.tab";
+import Reveal from "components/share/reveal";
 import { useRef } from "react";
-// import { start } from "repl";
-import Project from "./project";
-// import TiltedCard from "@/components/tiltedcard/TiltedCard";
-// import avatarImg2 from "assets/avt.png";
 
 const HomePage = () => {
   const { t } = useTranslation();
 
-  const expRef = useRef<HTMLElement>(null);
-  const scrollToExperienceSection = () => {
-    expRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  // Thêm hàm handleDownLoadCV như bên heroleft để bấm vào download CV
-  const openInNewTab = (url: string): void => {
-    const newWindow = window.open(url, "_blank", "noopener,noreferrer");
-    if (newWindow) newWindow.opener = null;
-  };
-
-  const handleDownLoadCV = () => {
-    openInNewTab(
-      // "https://drive.google.com/file/d/12PGryk3PghTUvbW75nGEtJF0JE72_yQt/view?usp=drive_link"
-      "https://drive.google.com/file/d/1tfT2Mu8v50TK_VnPIppR5X8ZeNHENnTa/view?usp=sharing"
-    );
-  };
-
-  const handleDownLoadEng = () => {
-    openInNewTab(
-      "https://drive.google.com/file/d/1eZxA983pZSGGpnZwEv3FjI7-xB9ukN9f/view?usp=sharing"
-    );
+  const skillRef = useRef<HTMLElement>(null);
+  const scrollToSkillSection = () => {
+    skillRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -59,7 +42,7 @@ const HomePage = () => {
         <Container style={{ position: "relative" }}>
           <Row>
             <Col className="d-none d-md-block" md={6}>
-              <HeroLeft scrollToExperienceSection={scrollToExperienceSection} handleDownLoadEng={handleDownLoadEng} />
+              <HeroLeft scrollToSkillSection={scrollToSkillSection} />
             </Col>
             <Col md={6}>
               <HeroRight />
@@ -71,7 +54,7 @@ const HomePage = () => {
               <ResizeButton
                 btnText={t("heroSection.cv")}
                 btnIcons={<MdFileDownload />}
-                onClick={handleDownLoadCV}
+                onClick={() => openInNewTab(SITE.CV_URL)}
               />
             </Col>
           </Row>
@@ -79,45 +62,33 @@ const HomePage = () => {
       </section>
       <section>
         <Container>
-          <Introduction />
+          <Reveal><Introduction /></Reveal>
         </Container>
       </section>
       <Divider />
-      <section>
+      <section className="pt-5">
         <Container>
-          {/* <TiltedCard
-                        imageSrc={avatarImg2}
-                        altText="Kendrick Lamar - GNX Album Cover"
-                        captionText="Kendrick Lamar - GNX"
-                        containerHeight="300px"
-                        containerWidth="300px"
-                        imageHeight="300px"
-                        imageWidth="300px"
-                        rotateAmplitude={12}
-                        scaleOnHover={1.2}
-                        showMobileWarning={false}
-                        showTooltip={true}
-                        displayOverlayContent={true}
-                        overlayContent={
-                            <p className="tilted-card-demo-text">
-                                Kendrick Lamar - GNX
-                            </p>
-                        }
-                    /> */}
           <Project />
         </Container>
       </section>
       <Divider />
 
-      <section ref={expRef}>
+      <section>
         <Container>
           <Experience />
         </Container>
       </section>
       <Divider />
-      <section>
+      <section ref={skillRef} className="scroll-target">
         <Container>
           <Skill />
+        </Container>
+      </section>
+      <Divider />
+      <section>
+        <Container>
+          <Reveal><Hobby /></Reveal>
+          <Reveal><Contact /></Reveal>
         </Container>
       </section>
     </div>

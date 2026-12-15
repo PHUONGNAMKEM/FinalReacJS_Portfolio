@@ -1,0 +1,54 @@
+/* A light runs around the border: a rotating gradient behind an opaque label */
+.copy-email {
+    position: relative;
+    display: inline-flex;
+    padding: 2px;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: transparent;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 420px;
+        height: 420px;
+        margin: -210px 0 0 -210px;
+        background: conic-gradient(from 90deg, #ec4899 0%, #8b5cf6 35%, transparent 60%, #ec4899 100%);
+        animation: copy-email-spin 3s linear infinite;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--brand-social);
+        outline-offset: 3px;
+    }
+}
+
+.copy-email-inner {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 240px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 10px;
+    background-color: var(--glow-card-background);
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+@keyframes copy-email-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .copy-email::before {
+        animation: none;
+    }
+}

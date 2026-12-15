@@ -1,0 +1,28 @@
+.image-zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--border-hero-right);
+    border-radius: 10px;
+    overflow: hidden;
+    background: transparent;
+    cursor: zoom-in;
+
+    &:hover,
+    &:focus-visible {
+        border-color: var(--brand-social);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.image-zoom-modal img {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+}

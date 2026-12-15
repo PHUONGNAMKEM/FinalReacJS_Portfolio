@@ -1,0 +1,35 @@
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+}
+
+.education-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--border-hero-right);
+    border-radius: 12px;
+    background-color: var(--glow-card-background);
+
+    p {
+        margin: 0;
+    }
+
+    svg {
+        flex-shrink: 0;
+        color: #8b5cf6;
+    }
+
+    .education-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .education-link {
+        display: inline-block;
+        padding: 10px 0;
+        color: var(--brand-social);
+    }
+}

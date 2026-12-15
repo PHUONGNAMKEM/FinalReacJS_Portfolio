@@ -1,6 +1,6 @@
 .custom-btn {
     // width: auto;
-    height: 40px;
+    min-height: 44px;
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
     font-size: 14px;
@@ -17,4 +17,93 @@
 .horizontal-scroll::-webkit-scrollbar {
     display: none;
     /* Chrome, Safari */
+}
+
+.project-card-img {
+    height: 215px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.project-card-title {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Above the stretched link of the card, so the buttons can be clicked */
+.project-links {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+    }
+}
+
+/* The card sinks, then springs back. The wrapper keeps its size, so the mouse does not
+   fall off the edge while the card is smaller. */
+.project-press {
+    height: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.project-card-view {
+    transition: transform 0.55s cubic-bezier(0.34, 2.2, 0.5, 1), border-color 0.3s;
+}
+
+@media (hover: hover) {
+    .project-press:hover .project-card-view {
+        transform: scale(0.965);
+    }
+}
+
+.project-press:active .project-card-view {
+    transform: scale(0.94);
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-press .project-card-view {
+        transform: none !important;
+        transition: none;
+    }
+}
+
+.project-search {
+    position: relative;
+    display: block;
+
+    svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--bs-secondary-color);
+        pointer-events: none;
+    }
+
+    .form-control {
+        min-height: 44px;
+        padding-left: 40px;
+        border-color: var(--border-hero-right);
+        border-radius: 10px;
+        background-color: var(--skill-card-background);
+
+        &:focus {
+            border-color: var(--brand-social);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+        }
+    }
+}
+
+.project-empty {
+    text-align: center;
+    color: var(--bs-secondary-color);
 }

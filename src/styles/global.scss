@@ -93,6 +93,23 @@ body {
     }
 }
 
+// Bootstrap turns on smooth scroll for everything; a new page must open at the top at once
+html:root {
+    scroll-behavior: auto;
+}
+
+.scroll-target {
+    scroll-margin-top: 70px; // height of the fixed header
+}
+
+.social-media a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+}
+
 .divider {
     height: 1px;
     border-top: 1px solid var(--border-hero-right);
@@ -140,9 +157,9 @@ body {
 .project-card-view {
     box-shadow: 0 3px 3px 3px var(--border-hero-right);
     color: var(--text-white);
-    background-color: transparent !important;
+    background-color: var(--background-body) !important;
+    overflow: hidden;
     opacity: 0.9 !important;
-    transition: all 0.5s ease 0s !important;
     height: 100% !important;
 
     &:hover {

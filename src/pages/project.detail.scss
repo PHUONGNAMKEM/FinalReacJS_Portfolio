@@ -1,0 +1,113 @@
+.project-detail {
+    max-width: 900px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+
+    h1 {
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        overflow-wrap: break-word;
+    }
+
+    .detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        margin-bottom: 1rem;
+        color: var(--bs-secondary-color);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--brand-social);
+        }
+    }
+
+    .detail-type {
+        margin-bottom: 0.25rem;
+        color: var(--text-pink-100);
+        font-weight: 600;
+    }
+
+    .detail-summary {
+        margin-bottom: 1.25rem;
+        font-size: 1.1rem;
+    }
+
+    .detail-account {
+        margin-top: 1.25rem;
+        padding: 16px;
+        border: 1px dashed var(--brand-social);
+        border-radius: 10px;
+
+        p {
+            margin: 0 0 4px;
+        }
+    }
+
+    .detail-cover {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: 2rem;
+        border: 1px solid var(--border-hero-right);
+        border-radius: 12px;
+    }
+
+    .detail-period {
+        color: var(--bs-secondary-color);
+    }
+}
+
+.detail-section {
+    margin-top: 2.5rem;
+
+    h2 {
+        margin-bottom: 0.85rem;
+        font-size: 1.4rem;
+    }
+
+    p,
+    li {
+        max-width: 70ch;
+        line-height: 1.7;
+    }
+}
+
+.detail-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 4px 14px;
+        border: 1px solid var(--border-hero-right);
+        border-radius: 999px;
+        background-color: var(--glow-card-background);
+    }
+}
+
+.detail-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+
+    figure {
+        margin: 0;
+    }
+
+    figcaption {
+        margin-top: 8px;
+        color: var(--bs-secondary-color);
+        font-size: 0.9rem;
+    }
+}

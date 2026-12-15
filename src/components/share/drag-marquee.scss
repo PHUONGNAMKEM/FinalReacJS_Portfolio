@@ -1,0 +1,22 @@
+.drag-marquee {
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y; // a vertical swipe still scrolls the page
+
+    &.is-dragging {
+        cursor: grabbing;
+    }
+}
+
+.drag-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.drag-marquee-group {
+    display: flex;
+    flex-shrink: 0;
+}

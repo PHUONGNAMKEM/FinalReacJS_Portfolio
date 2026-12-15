@@ -8,7 +8,7 @@ import {
 } from "react-router-dom";
 import HomePage from 'pages/home';
 import ProjectPage from 'pages/project';
-import AboutPage from 'pages/about';
+import NotFoundPage from 'pages/not.found';
 import { AppContextProvider } from 'components/context/app.context';
 import '@/i18n';
 
@@ -26,8 +26,16 @@ const router = createBrowserRouter([
         element: <ProjectPage />,
       },
       {
+        path: "/project/:slug",
+        lazy: async () => ({ Component: (await import('pages/project.detail')).default }),
+      },
+      {
         path: "/about",
-        element: <AboutPage />,
+        lazy: async () => ({ Component: (await import('pages/about')).default }),
+      },
+      {
+        path: "*",
+        element: <NotFoundPage />,
       },
     ]
   }

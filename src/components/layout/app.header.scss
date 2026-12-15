@@ -1,0 +1,30 @@
+// Dark theme: clear at the top so the background shows, solid when content goes under it
+.app-header {
+    transition: background-color 0.3s;
+
+    [data-bs-theme="dark"] &.is-solid {
+        background-color: rgba(13, 18, 36, 0.95) !important;
+    }
+}
+
+.header-button {
+    border: none;
+    background: none;
+    text-align: left;
+}
+
+.header-language {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+}
+
+// phone and tablet menu: easy to tap
+@media (max-width: 991.98px) {
+    .navbar-collapse .nav-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}

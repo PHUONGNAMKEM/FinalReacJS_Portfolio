@@ -1,35 +1,23 @@
 import { FaFacebook } from "react-icons/fa6";
-import { SiGithub } from "react-icons/si";
+import { SiGithub, SiYoutubeshorts } from "react-icons/si";
 import { FaTiktok } from "react-icons/fa";
-import { SiYoutubeshorts } from "react-icons/si";
+import { SITE } from "@/content/site";
 
-interface IProps {
-    youtube: string;
-    tiktok: string;
-    udemy: string;
-    facebook: string;
-}
+const LINKS = [
+    { name: "YouTube", url: SITE.YOUTUBE_URL, icon: SiYoutubeshorts },
+    { name: "TikTok", url: SITE.TIKTOK_URL, icon: FaTiktok },
+    { name: "GitHub", url: SITE.GITHUB_URL, icon: SiGithub },
+    { name: "Facebook", url: SITE.FACEBOOK_URL, icon: FaFacebook },
+];
 
-const SocialMedia = (props: IProps) => {
-    const { youtube, tiktok, udemy, facebook } = props;
-
-    return (
-        <div className="items-center gap-3 my-4 d-flex">
-            <a href={youtube} target='_blank' className="highlight" title="Youtube iFanIT">
-                <SiYoutubeshorts size={30} />
+const SocialMedia = () => (
+    <div className="my-3 d-flex social-media">
+        {LINKS.map(({ name, url, icon: Icon }) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="highlight" title={name} aria-label={name}>
+                <Icon size={30} />
             </a>
-            <a href={tiktok} target='_blank' className="highlight" title="Tiktok iFanIT">
-                <FaTiktok size={30} />
-            </a>
-            <a href={udemy} target='_blank' className="highlight" title="Udemy iFanIT">
-                <SiGithub size={30} />
-            </a>
-            <a href={facebook} target='_blank' className="highlight" title="Facebook iFanIT">
-                <FaFacebook size={30} />
-            </a>
-
-        </div>
-    )
-}
+        ))}
+    </div>
+)
 
 export default SocialMedia;

@@ -49,8 +49,6 @@ const HeroRight = () => {
                         <span >Docker</span>
                         <span>{"', '"}</span>
                         <span >DBeaver</span>
-                        <span>{"', '"}</span>
-                        <span >SQL</span>
 
                         <span>{"'],"}</span>
                     </div>

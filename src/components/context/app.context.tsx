@@ -14,13 +14,10 @@ export const AppContextProvider = ({ children }: { children: React.ReactNode }) 
         return initialTheme;
     });
 
+    // also on the first visit, when nothing is saved yet (the default is dark)
     useEffect(() => {
-        const mode = localStorage.getItem("theme") as ThemeContextType;
-        if (mode) {
-            setTheme(mode);
-            document.documentElement.setAttribute('data-bs-theme', mode);
-        }
-    }, [])
+        document.documentElement.setAttribute('data-bs-theme', theme);
+    }, [theme])
 
     return (
         <AppContext.Provider value={{

@@ -4,26 +4,71 @@
         "home": "Home",
         "project": "Project",
         "contact": "Contact",
-        "about": "About"
+        "about": "About",
+        "toDark": "Switch to dark mode",
+        "toLight": "Switch to light mode"
     },
     "heroSection": {
         "exp": "My Skill",
         "cv": "Get Resume",
-        "eng": "IELTS"
+        "eng": "IELTS 6.0"
     },
     "introSection": {
         "about": "About me",
-        "and": "and",
-        "heading1": "I fell in love with programming and I have at least learnt something, I think… 🤷‍♂️",
-        "heading2": "I am fluent in classics like",
-        "heading3": "My field of Interest's are building new",
-        "heading4": "Web Technologies and Products",
-        "heading5": "Whenever possible, I also apply my passion for developing products with"
+        "title": "LET ME <hl>INTRODUCE</hl> MYSELF",
+        "photoAlt": "Photo of Phuong Nam"
     },
     "experience": {
-        "title": "Experiences"
+        "title": "Experiences",
+        "viewProject": "See the project"
     },
     "skill": {
         "title": "Skills"
+    },
+    "about": {
+        "title": "Know Who <hl>I'M</hl>",
+        "intro": "Hi, I'm Phuong Nam, a software engineer from Ho Chi Minh City, Vietnam.",
+        "job": "I am currently employed as a software engineer.",
+        "work": "I studied Information Technology at HUIT, and my major was Software Engineering. I like building websites from start to finish: the page people see, and the server behind it. Most of the time, I work with <hl>React, Node.js and C#</hl>.",
+        "tma": "In 2025, I was an intern at <hl>TMA Solutions</hl> for three months. There I built <hl>Goal Track</hl>, a web app that helps people set goals and follow them.",
+        "free": "After work, I design UI, read books and learn English on YouTube."
+    },
+    "project": {
+        "title": "My Recent <hl>Works</hl>",
+        "subtitle": "Here are a few projects I've worked on recently.",
+        "all": "All",
+        "demoDown": "Demo under repair",
+        "back": "All projects",
+        "overview": "Overview",
+        "role": "My role",
+        "techStack": "Tech stack",
+        "features": "What it can do",
+        "lessons": "What I learned",
+        "gallery": "Screenshots",
+        "demoAccount": "Demo account",
+        "search": "Search projects, e.g. React",
+        "empty": "No project matches your search."
+    },
+    "education": {
+        "title": "Education & Certificates",
+        "degree": "Engineer in Information Technology",
+        "school": "HCMC University of Industry and Trade (HUIT)",
+        "ielts": "English certificate",
+        "viewCertificate": "View certificate",
+        "major": "Major: Software Engineering",
+        "viewDegree": "View degree"
+    },
+    "hobby": {
+        "title": "When I'm not coding"
+    },
+    "contact": {
+        "title": "Let's talk",
+        "text": "Do you have a question, a job or a project idea? Send me an email. I am happy to hear from you.",
+        "copy": "Copy my email",
+        "copied": "Email copied!"
+    },
+    "notFound": {
+        "text": "This page does not exist.",
+        "home": "Back to home"
     }
 }

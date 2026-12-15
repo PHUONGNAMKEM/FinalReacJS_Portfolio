@@ -1,0 +1,13 @@
+/* Only the stars: the page keeps its own background color */
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+    transition: opacity 1.2s ease;
+
+    .sky-bright & {
+        opacity: 1;
+    }
+}

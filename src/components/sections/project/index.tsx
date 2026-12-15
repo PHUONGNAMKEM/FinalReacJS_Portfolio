@@ -1,87 +1,91 @@
 import { Col, Row, Button } from "react-bootstrap"
 import ProjectCard from "./project.card";
-import { PROJECTS } from "helpers/data";
-import useFetchProjects from "@/helpers/project_data";
-import { useTranslation } from "react-i18next";
+import { PROJECTS } from "@/content/projects";
+import { useLanguage } from "@/hooks/useLanguage";
+import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
+import { BsSearch } from "react-icons/bs";
+import { IProject } from "@/content/types";
+import { toSearchText } from "helpers/search.text";
 import "./project.scss"
 
+// Danh sách loại dự án, không trùng nhau, theo thứ tự trong PROJECTS
+const CATEGORIES = [...new Map(PROJECTS.map(project => [project.type.en, project.type])).values()];
 
-type TLanguage = "vi" | "en"
-// import Button from "components/mybutton/Button"
+// Both languages, so "ban sach" also works on the English page
+const searchTextOf = ({ title, summary, type, techStack }: IProject) =>
+    toSearchText([title, summary, type].flatMap(text => [text.vi, text.en]).concat(techStack).join(" "));
+const SEARCH_TEXTS = new Map(PROJECTS.map(project => [project.slug, searchTextOf(project)]));
+
 const Project = () => {
-
-    const { t, i18n } = useTranslation();
-
-    const currentLanguage = (i18n.resolvedLanguage) as TLanguage;
-
-
-    // Lấy danh sách các loại dự án (UI, Mini Project, Finished Website Project)
-    const categories = Array.from(new Set(PROJECTS.map(p => p.type.en)));
+    const { t } = useTranslation();
+    const lang = useLanguage();
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-    // Lọc project theo type đã chọn
-    const filteredProjects = selectedCategory
-        ? PROJECTS.filter(project => project.type.en === selectedCategory)
-        : PROJECTS;
+    const [keyword, setKeyword] = useState("");
 
+    // Lọc theo loại đã chọn và từ khoá: dự án phải có đủ các từ
+    const words = toSearchText(keyword).split(/\s+/).filter(Boolean);
+    const filteredProjects = PROJECTS.filter(project =>
+        (!selectedCategory || project.type.en === selectedCategory)
+        && words.every(word => SEARCH_TEXTS.get(project.slug)!.includes(word))
+    );
 
-
-    // const { projects, loading, error } = useFetchProjects();
-
-    // if (loading) return <p>Loading...</p>;
-    // if (error) return <p>Error: {error}</p>;
     return (
         <>
             <Row>
                 <Col xs={12}>
-                    <h3 className="text-center">My Recent <span className="brand-red">Works</span> </h3>
-                    <h6 className="mb-2 text-center mb-md-5">Here are a few projects I've worked on recently.</h6>
+                    <h3 className="text-center">
+                        <Trans i18nKey="project.title" components={{ hl: <span className="brand-red" /> }} />
+                    </h3>
+                    <h6 className="mb-2 text-center mb-md-5">{t("project.subtitle")}</h6>
                 </Col>
             </Row>
 
-            <Row className="mb-3">
-                <Col xs={12} className="gap-2 overflow-auto d-flex flex-nowrap horizontal-scroll">
+            <Row className="mb-3 gy-3 align-items-center">
+                <Col xs={12} lg={4} className="order-lg-2">
+                    <label className="project-search">
+                        <BsSearch aria-hidden="true" />
+                        <input
+                            type="search"
+                            className="form-control"
+                            value={keyword}
+                            onChange={event => setKeyword(event.target.value)}
+                            placeholder={t("project.search")}
+                            aria-label={t("project.search")}
+                        />
+                    </label>
+                </Col>
+                <Col xs={12} lg={8} className="gap-2 overflow-auto d-flex flex-nowrap horizontal-scroll">
                     <Button
+                        className="custom-btn"
                         variant={selectedCategory === null ? "primary" : "outline-primary"}
                         onClick={() => setSelectedCategory(null)}
-                    >All
-
+                    >
+                        {t("project.all")}
                     </Button>
-                    {categories.map(category => (
+                    {CATEGORIES.map(category => (
                         <Button
-                            key={category}
+                            key={category.en}
                             className="custom-btn"
-                            variant={selectedCategory === category ? "primary" : "outline-primary"}
-                            onClick={() => setSelectedCategory(category)}
+                            variant={selectedCategory === category.en ? "primary" : "outline-primary"}
+                            onClick={() => setSelectedCategory(category.en)}
                         >
-                            {category}
+                            {category[lang]}
                         </Button>
                     ))}
                 </Col>
             </Row>
-            <Row
-                style={{ justifyContent: "center", paddingBottom: "10px" }}
-            >
-                {filteredProjects.map(item => {
-                    {/* {PROJECTS?.map(item => { */ }
-                    {/* {projects?.map(item => { */ }
-                    return (
-                        <Col md={4} className="project-card" key={item.id}>
-                            <ProjectCard
-                                imgPath={item.imgPath}
-                                // title={item.title}
-                                title={item.title[currentLanguage]}
-                                description={item.description[currentLanguage]}
-                                githubLink={item.githubLink}
-                                demoLink={item.demoLink}
-                            />
-                        </Col>
-                    )
-                })}
-
+            <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
+                {filteredProjects.map(project => (
+                    <Col md={6} lg={4} className="project-card" key={project.slug}>
+                        <ProjectCard project={project} />
+                    </Col>
+                ))}
             </Row>
-            <div className="mb-7"></div>
+            <p className="project-empty" role="status">
+                {filteredProjects.length === 0 && t("project.empty")}
+            </p>
         </>
     )
 }

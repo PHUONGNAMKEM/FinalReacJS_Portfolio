@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
@@ -7,6 +7,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useCurrentApp } from 'components/context/app.context';
 import { useTranslation } from 'react-i18next';
 import { NavDropdown } from 'react-bootstrap';
+import './app.header.scss';
 import viFlag from 'assets/svg/language/vi.svg';
 import enFlag from 'assets/svg/language/en.svg';
 
@@ -16,10 +17,19 @@ type ThemeContextType = "light" | "dark";
 function AppHeader() {
     const { theme, setTheme } = useCurrentApp();
     const { t, i18n } = useTranslation();
+    const [expanded, setExpanded] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const closeMenu = () => setExpanded(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 10);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, [])
 
     const handleMode = (mode: ThemeContextType) => {
         localStorage.setItem("theme", mode);
-        document.documentElement.setAttribute('data-bs-theme', mode);
         setTheme(mode);
     }
 
@@ -36,12 +46,14 @@ function AppHeader() {
         <Navbar
             data-bs-theme={theme}
             expand="lg"
-            className="bg-body-tertiary"
+            expanded={expanded}
+            onToggle={setExpanded}
+            className={`app-header bg-body-tertiary ${scrolled || expanded ? "is-solid" : ""}`}
             style={{ zIndex: 1 }}
             fixed="top"
         >
             <Container>
-                <Link className="navbar-brand" to="/">
+                <Link className="navbar-brand" to="/" onClick={closeMenu}>
                     <span className='brand-green'>
                         {t("appHeader.brand")}
                     </span>
@@ -49,47 +61,29 @@ function AppHeader() {
                 <Navbar.Toggle aria-controls="basic-navbar-nav" />
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="me-auto">
-                        <NavLink className="nav-link" to="/">{t("appHeader.home")}</NavLink>
-                        <NavLink className="nav-link" to="/project"> {t("appHeader.project")}</NavLink>
-                        <NavLink className="nav-link" to="/about">{t("appHeader.about")}</NavLink>
+                        <NavLink className="nav-link" to="/" onClick={closeMenu}>{t("appHeader.home")}</NavLink>
+                        <NavLink className="nav-link" to="/project" onClick={closeMenu}>{t("appHeader.project")}</NavLink>
+                        <NavLink className="nav-link" to="/about" onClick={closeMenu}>{t("appHeader.about")}</NavLink>
                     </Nav>
                     <Nav className="ms-auto">
-                        <div className='nav-link' style={{ cursor: "pointer" }}>
-                            {theme === "light" ?
-                                <MdOutlineLightMode
-                                    onClick={() => handleMode("dark")}
-                                    style={{ fontSize: 20 }}
-                                />
-                                :
-                                <MdNightlight
-                                    onClick={() => handleMode("light")}
-                                    style={{ fontSize: 20 }}
-                                />
-                            }
-                        </div>
-
-                        <NavDropdown
-                            title={renderFlag(i18n.resolvedLanguage!)}
+                        <button
+                            type="button"
+                            className="nav-link header-button"
+                            aria-label={t(theme === "light" ? "appHeader.toDark" : "appHeader.toLight")}
+                            onClick={() => handleMode(theme === "light" ? "dark" : "light")}
                         >
-                            <div
-                                onClick={() => i18n.changeLanguage("en")}
-                                className='gap-2 dropdown-item d-flex align-items-center' style={{ cursor: "pointer" }}>
-                                <img
-                                    style={{ height: 20, width: 20 }}
-                                    src={enFlag} alt='english'
-                                />
-                                <span>English</span>
+                            {theme === "light" ? <MdOutlineLightMode size={20} /> : <MdNightlight size={20} />}
+                        </button>
 
-                            </div>
-                            <div
-                                onClick={() => i18n.changeLanguage("vi")}
-                                className='gap-2 dropdown-item d-flex align-items-center' style={{ cursor: "pointer" }}>
-                                <img
-                                    style={{ height: 20, width: 20 }}
-                                    src={viFlag} alt='vietnamese'
-                                />
+                        <NavDropdown title={renderFlag(i18n.resolvedLanguage!)} align="end">
+                            <NavDropdown.Item as="button" type="button" className="header-language" onClick={() => i18n.changeLanguage("en")}>
+                                <img style={{ height: 20, width: 20 }} src={enFlag} alt="" />
+                                <span>English</span>
+                            </NavDropdown.Item>
+                            <NavDropdown.Item as="button" type="button" className="header-language" onClick={() => i18n.changeLanguage("vi")}>
+                                <img style={{ height: 20, width: 20 }} src={viFlag} alt="" />
                                 <span>Tiếng Việt</span>
-                            </div>
+                            </NavDropdown.Item>
                         </NavDropdown>
                     </Nav>
                 </Navbar.Collapse>
