@@ -12,6 +12,7 @@ import Skill from "components/sections/skill";
 import Project from "components/sections/project";
 import Hobby from "components/sections/hobby";
 import Contact from "components/sections/contact";
+import CustomSections from "components/sections/custom";
 import { SITE } from "@/content/site";
 import { openInNewTab } from "helpers/open.tab";
 import Reveal from "components/share/reveal";
@@ -88,6 +89,7 @@ const HomePage = () => {
       <section>
         <Container>
           <Reveal><Hobby /></Reveal>
+          <CustomSections />
           <Reveal><Contact /></Reveal>
         </Container>
       </section>

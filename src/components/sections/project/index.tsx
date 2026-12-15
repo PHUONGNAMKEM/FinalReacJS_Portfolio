@@ -1,34 +1,34 @@
 import { Col, Row, Button } from "react-bootstrap"
 import ProjectCard from "./project.card";
-import { PROJECTS } from "@/content/projects";
+import { useProjects } from "@/api/stores";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Trans, useTranslation } from "react-i18next";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { BsSearch } from "react-icons/bs";
 import { IProject } from "@/content/types";
 import { toSearchText } from "helpers/search.text";
 import "./project.scss"
 
-// Danh sách loại dự án, không trùng nhau, theo thứ tự trong PROJECTS
-const CATEGORIES = [...new Map(PROJECTS.map(project => [project.type.en, project.type])).values()];
-
 // Both languages, so "ban sach" also works on the English page
 const searchTextOf = ({ title, summary, type, techStack }: IProject) =>
     toSearchText([title, summary, type].flatMap(text => [text.vi, text.en]).concat(techStack).join(" "));
-const SEARCH_TEXTS = new Map(PROJECTS.map(project => [project.slug, searchTextOf(project)]));
 
 const Project = () => {
     const { t } = useTranslation();
     const lang = useLanguage();
+    const { projects } = useProjects();
+    // Danh sách loại dự án, không trùng nhau, theo thứ tự của dự án
+    const categories = useMemo(() => [...new Map(projects.map(project => [project.type.en, project.type])).values()], [projects]);
+    const searchTexts = useMemo(() => new Map(projects.map(project => [project.slug, searchTextOf(project)])), [projects]);
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
     const [keyword, setKeyword] = useState("");
 
     // Lọc theo loại đã chọn và từ khoá: dự án phải có đủ các từ
     const words = toSearchText(keyword).split(/\s+/).filter(Boolean);
-    const filteredProjects = PROJECTS.filter(project =>
+    const filteredProjects = projects.filter(project =>
         (!selectedCategory || project.type.en === selectedCategory)
-        && words.every(word => SEARCH_TEXTS.get(project.slug)!.includes(word))
+        && words.every(word => searchTexts.get(project.slug)!.includes(word))
     );
 
     return (
@@ -64,7 +64,7 @@ const Project = () => {
                     >
                         {t("project.all")}
                     </Button>
-                    {CATEGORIES.map(category => (
+                    {categories.map(category => (
                         <Button
                             key={category.en}
                             className="custom-btn"

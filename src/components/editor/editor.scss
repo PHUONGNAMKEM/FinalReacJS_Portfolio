@@ -1,0 +1,144 @@
+.editor {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    background-color: var(--background-body);
+    isolation: isolate; // the toolbar stays under the menu of the header
+
+    &:focus-within {
+        border-color: var(--brand-social);
+    }
+}
+
+.editor-toolbar {
+    position: sticky;
+    top: 56px; // under the header of the site
+    z-index: 1;
+    padding: 6px;
+    border-bottom: 1px solid var(--bs-border-color);
+    border-radius: 12px 12px 0 0;
+    background-color: var(--glow-card-background);
+}
+
+.editor-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.editor-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: var(--text-white);
+    font-size: 1.25rem;
+
+    &:hover:not(:disabled) {
+        background-color: var(--bs-secondary-bg);
+    }
+
+    &[aria-pressed="true"] {
+        background-color: rgba(236, 72, 153, 0.25);
+    }
+
+    &:disabled {
+        opacity: 0.35;
+    }
+}
+
+.editor-select {
+    height: 36px;
+    max-width: 130px;
+    padding: 0 6px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    background-color: var(--background-body);
+    color: var(--text-white);
+
+    &:disabled {
+        opacity: 0.5;
+    }
+}
+
+.editor-extra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 0;
+
+    span {
+        flex-shrink: 0;
+    }
+}
+
+.editor-note,
+.editor-error {
+    margin: 6px 4px 0;
+    font-size: 0.9rem;
+}
+
+.editor-error {
+    padding: 0 8px;
+    color: var(--text-red-500);
+}
+
+.editor-text {
+    min-height: 320px;
+    padding: 16px;
+    outline: none;
+
+    // hint in the empty editor
+    p.is-editor-empty:first-child::before {
+        content: attr(data-placeholder);
+        float: left;
+        height: 0;
+        color: var(--bs-secondary-color);
+        pointer-events: none;
+    }
+
+    .ProseMirror-selectednode img {
+        outline: 2px solid var(--brand-social);
+    }
+
+    [data-resize-container] {
+        justify-content: center;
+    }
+
+    [data-resize-handle] {
+        width: 14px;
+        height: 14px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background-color: var(--brand-social);
+        opacity: 0;
+    }
+
+    [data-resize-container]:hover [data-resize-handle],
+    .ProseMirror-selectednode [data-resize-handle] {
+        opacity: 1;
+    }
+}
+
+// phone: one row that scrolls sideways, with larger buttons
+@media (max-width: 767.98px) {
+    .editor-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .editor-button,
+    .editor-select {
+        flex-shrink: 0;
+        min-width: 44px;
+        height: 44px;
+    }
+
+    .editor-select {
+        font-size: 16px; // a smaller size makes iPhone zoom in
+    }
+}

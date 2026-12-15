@@ -398,5 +398,3 @@ export const PROJECTS: IProject[] = [
         demoLink: "https://project-mat-kinh.vercel.app/",
     },
 ]
-
-export const findProject = (slug?: string) => PROJECTS.find(project => project.slug === slug);

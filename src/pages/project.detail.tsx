@@ -1,12 +1,14 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode } from "react";
 import { Container } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 import { MdArrowBack } from "react-icons/md";
 import { Link, useParams } from "react-router-dom";
 import ImageZoom from "components/share/image-zoom";
 import ProjectLinks from "components/sections/project/project.links";
-import { findProject } from "@/content/projects";
+import { useProjects } from "@/api/stores";
 import { useLanguage } from "@/hooks/useLanguage";
+import { usePageTitle } from "@/hooks/usePageTitle";
+import RichText from "components/editor/rich.text";
 import NotFoundPage from "pages/not.found";
 import "components/sections/project/project.scss";
 import "./project.detail.scss";
@@ -22,17 +24,16 @@ const ProjectDetailPage = () => {
     const { slug } = useParams();
     const { t } = useTranslation();
     const lang = useLanguage();
-    const project = findProject(slug);
+    const { projects, loaded } = useProjects();
+    const project = projects.find(item => item.slug === slug);
     const title = project?.title[lang];
 
-    useEffect(() => {
-        if (!title) return;
-        const previous = document.title;
-        document.title = `${title} | iFanIT-PhuongNam`;
-        return () => { document.title = previous };
-    }, [title]);
+    usePageTitle(title);
 
-    if (!project) return <NotFoundPage />;
+    if (!project) {
+        // Maybe a project of the admin page: wait for the API before saying it does not exist
+        return loaded ? <NotFoundPage /> : <p className="py-5 text-center" role="status">{t("blog.loading")}</p>;
+    }
 
     return (
         <Container as="article" className="project-detail">
@@ -57,26 +58,33 @@ const ProjectDetailPage = () => {
 
             <img className="detail-cover" src={project.cover} alt={title} />
 
-            <Section title={t("project.overview")}>
-                {project.overview[lang].map(text => <p key={text}>{text}</p>)}
-            </Section>
+            {!project.body &&
+                <Section title={t("project.overview")}>
+                    {project.overview[lang].map(text => <p key={text}>{text}</p>)}
+                </Section>
+            }
 
             <Section title={t("project.role")}>
                 <p>{project.role[lang]}</p>
-                {project.period && <p className="detail-period">{project.period[lang]}</p>}
+                {project.period?.[lang] && <p className="detail-period">{project.period[lang]}</p>}
             </Section>
 
-            <Section title={t("project.techStack")}>
-                <ul className="detail-tags">
-                    {project.techStack.map(tech => <li key={tech}>{tech}</li>)}
-                </ul>
-            </Section>
+            {project.techStack.length > 0 &&
+                <Section title={t("project.techStack")}>
+                    <ul className="detail-tags">
+                        {project.techStack.map(tech => <li key={tech}>{tech}</li>)}
+                    </ul>
+                </Section>
+            }
 
-            <Section title={t("project.features")}>
-                <ul className="detail-list">
-                    {project.features[lang].map(text => <li key={text}>{text}</li>)}
-                </ul>
-            </Section>
+            {project.body
+                ? <div className="detail-body"><RichText html={project.body[lang]} /></div>
+                : <Section title={t("project.features")}>
+                    <ul className="detail-list">
+                        {project.features[lang].map(text => <li key={text}>{text}</li>)}
+                    </ul>
+                </Section>
+            }
 
             {project.lessons &&
                 <Section title={t("project.lessons")}>

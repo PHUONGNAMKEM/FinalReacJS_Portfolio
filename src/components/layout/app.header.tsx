@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
-import { MdOutlineLightMode, MdNightlight } from "react-icons/md";
+import { MdExpandMore, MdOutlineLightMode, MdNightlight } from "react-icons/md";
 import { Link, NavLink } from 'react-router-dom';
 import { useCurrentApp } from 'components/context/app.context';
 import { useTranslation } from 'react-i18next';
 import { NavDropdown } from 'react-bootstrap';
+import { HAS_API } from '@/api/client';
+import { useSections } from '@/api/stores';
+import { useLanguage } from '@/hooks/useLanguage';
 import './app.header.scss';
 import viFlag from 'assets/svg/language/vi.svg';
 import enFlag from 'assets/svg/language/en.svg';
@@ -20,6 +23,8 @@ function AppHeader() {
     const [expanded, setExpanded] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const closeMenu = () => setExpanded(false);
+    const lang = useLanguage();
+    const sections = useSections();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 10);
@@ -64,6 +69,16 @@ function AppHeader() {
                         <NavLink className="nav-link" to="/" onClick={closeMenu}>{t("appHeader.home")}</NavLink>
                         <NavLink className="nav-link" to="/project" onClick={closeMenu}>{t("appHeader.project")}</NavLink>
                         <NavLink className="nav-link" to="/about" onClick={closeMenu}>{t("appHeader.about")}</NavLink>
+                        {HAS_API && <NavLink className="nav-link" to="/blog" onClick={closeMenu}>Blog</NavLink>}
+                        {sections.length > 0 &&
+                            <NavDropdown title={<>{t("appHeader.more")} <MdExpandMore aria-hidden="true" /></>}>
+                                {sections.map(section => (
+                                    <NavDropdown.Item key={section.slug} as={Link} to={`/section/${section.slug}`} className="header-language" onClick={closeMenu}>
+                                        {section.title[lang]}
+                                    </NavDropdown.Item>
+                                ))}
+                            </NavDropdown>
+                        }
                     </Nav>
                     <Nav className="ms-auto">
                         <button

@@ -6,7 +6,8 @@
         "contact": "Contact",
         "about": "About",
         "toDark": "Switch to dark mode",
-        "toLight": "Switch to light mode"
+        "toLight": "Switch to light mode",
+        "more": "More"
     },
     "heroSection": {
         "exp": "My Skill",
@@ -70,5 +71,28 @@
     "notFound": {
         "text": "This page does not exist.",
         "home": "Back to home"
+    },
+    "blog": {
+        "subtitle": "My notes about technology, hobbies and news.",
+        "topics": "Topics",
+        "topic_TECH": "Technology",
+        "topic_HOBBY": "Hobbies",
+        "topic_NEWS": "News",
+        "topic_OTHER": "Other",
+        "write": "Write a post",
+        "edit": "Edit",
+        "loading": "Loading…",
+        "loadFailed": "This part cannot be loaded now. Please try again later.",
+        "retry": "Try again",
+        "empty": "No posts yet. Come back soon!",
+        "pages": "Pages",
+        "newer": "Newer",
+        "older": "Older",
+        "back": "All posts",
+        "lang_vi": "Vietnamese",
+        "lang_en": "English",
+        "preview": "This is a draft. Only you can see it.",
+        "moreTitle": "More from me",
+        "sectionEmpty": "Nothing here yet."
     }
 }

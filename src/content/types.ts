@@ -25,6 +25,8 @@ export interface IProject {
     role: Localized;
     period?: Localized;
     techStack: string[];
+    /** Text from the editor (projects of the admin page). It replaces overview, features, lessons and gallery */
+    body?: Localized;
     /** One item = one paragraph */
     overview: LocalizedList;
     features: LocalizedList;
@@ -32,6 +34,7 @@ export interface IProject {
     lessons?: LocalizedList;
     gallery: IProjectImage[];
     github: IProjectLink[];
+    /** Empty = no demo */
     demoLink: string;
     /** true = the demo is down: the button stays visible but cannot be clicked */
     demoDisabled?: boolean;

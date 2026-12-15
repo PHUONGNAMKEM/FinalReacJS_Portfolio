@@ -20,7 +20,7 @@ const ProjectLinks = ({ project, compact = false }: IProps) => {
                 ? <Button variant="secondary" disabled>
                     <CgWebsite /> {t("project.demoDown")}
                 </Button>
-                : <Button variant="primary" href={project.demoLink} target="_blank" rel="noopener noreferrer">
+                : project.demoLink && <Button variant="primary" href={project.demoLink} target="_blank" rel="noopener noreferrer">
                     <CgWebsite /> Demo
                 </Button>
             }

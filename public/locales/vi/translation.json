@@ -6,7 +6,8 @@
         "contact": "Liên hệ",
         "about": "Về tác giả",
         "toDark": "Chuyển sang giao diện tối",
-        "toLight": "Chuyển sang giao diện sáng"
+        "toLight": "Chuyển sang giao diện sáng",
+        "more": "Xem thêm"
     },
     "heroSection": {
         "exp": "Kỹ năng",
@@ -70,5 +71,28 @@
     "notFound": {
         "text": "Trang này không tồn tại.",
         "home": "Về trang chủ"
+    },
+    "blog": {
+        "subtitle": "Ghi chép của mình về công nghệ, sở thích và tin tức.",
+        "topics": "Chủ đề",
+        "topic_TECH": "Công nghệ",
+        "topic_HOBBY": "Sở thích",
+        "topic_NEWS": "Tin tức",
+        "topic_OTHER": "Khác",
+        "write": "Viết bài",
+        "edit": "Sửa",
+        "loading": "Đang tải…",
+        "loadFailed": "Phần này chưa tải được. Bạn thử lại sau nhé.",
+        "retry": "Thử lại",
+        "empty": "Chưa có bài nào. Bạn quay lại sau nhé!",
+        "pages": "Trang",
+        "newer": "Mới hơn",
+        "older": "Cũ hơn",
+        "back": "Tất cả bài viết",
+        "lang_vi": "Tiếng Việt",
+        "lang_en": "Tiếng Anh",
+        "preview": "Đây là bản nháp, chỉ bạn thấy.",
+        "moreTitle": "Những thứ khác",
+        "sectionEmpty": "Chưa có gì ở đây."
     }
 }
