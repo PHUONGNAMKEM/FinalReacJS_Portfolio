@@ -178,7 +178,7 @@ export const PROJECTS: IProject[] = [
             en: "Team project, with the features shared between us. I worked on both the UI and C#, such as products, the cart and AJAX updates without a page reload.",
         },
         period: { vi: "Tháng 3/2025 - Tháng 6/2025", en: "Mar 2025 - Jun 2025" },
-        techStack: ["C#", "ASP.NET MVC", "Entity Framework", "ASP.NET Identity", "SQL Server", "JavaScript", "jQuery AJAX", "Python Flask", "Cypress"],
+        techStack: ["C#", "ASP.NET MVC", "Entity Framework", "ASP.NET Identity", "SQL Server", "JavaScript", "jQuery AJAX", "Gemini API", "Cypress"],
         overview: {
             vi: [
                 "Người dùng có thể tìm sách, xem chi tiết, thêm vào giỏ, đặt hàng và xem lại lịch sử đơn hàng. Người quản trị quản lý sách, đơn hàng, người dùng, nhà cung cấp và phiếu nhập.",
@@ -195,7 +195,7 @@ export const PROJECTS: IProject[] = [
                 "Thêm vào giỏ bằng AJAX, không cần tải lại trang.",
                 "Đặt hàng, xem lịch sử và huỷ đơn.",
                 "Bình luận, đánh giá sách và gợi ý sách liên quan.",
-                "Khung chat hỏi về sách, dùng Flask và API của OpenAI.",
+                "Trợ lý AI trả lời câu hỏi về sách bằng tiếng Việt hoặc tiếng Anh. Trợ lý tra kho sách của cửa hàng qua Gemini API rồi gợi ý, kèm giá và nút thêm vào giỏ.",
                 "Trang quản trị và test tự động bằng Cypress.",
             ],
             en: [
@@ -203,7 +203,7 @@ export const PROJECTS: IProject[] = [
                 "Add to cart with AJAX, without a page reload.",
                 "Place an order, see the history and cancel an order.",
                 "Book ratings, comments and related book suggestions.",
-                "A chat box for questions about books, with Flask and the OpenAI API.",
+                "An AI assistant that answers questions about books in Vietnamese or English. It searches the store's catalogue through the Gemini API and suggests books with prices and an add-to-cart button.",
                 "An admin area and automatic tests with Cypress.",
             ],
         },
