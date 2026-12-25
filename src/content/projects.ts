@@ -208,9 +208,8 @@ export const PROJECTS: IProject[] = [
             ],
         },
         gallery: [],
-        github: [{ label: "GitHub", url: "https://github.com/Hoctapjs/WebBanSach" }],
-        demoLink: "https://booksaw.huynhthanhson.io.vn/",
-        demoDisabled: true,
+        github: [{ label: "GitHub", url: "https://github.com/PHUONGNAMKEM/BookstoreBasic" }],
+        demoLink: "https://bookstorebasic.ifanit.io.vn/",
     },
     {
         slug: "coffee-shop",
@@ -253,9 +252,8 @@ export const PROJECTS: IProject[] = [
             ],
         },
         gallery: [],
-        github: [{ label: "GitHub", url: "https://github.com/Hoctapjs/LapTrinhWeb" }],
-        demoLink: "https://caphe.huynhthanhson.io.vn/",
-        demoDisabled: true,
+        github: [{ label: "GitHub", url: "https://github.com/PHUONGNAMKEM/CoffeeBasic" }],
+        demoLink: "https://coffeebasic.ifanit.io.vn/",
     },
     {
         slug: "maze-game",
